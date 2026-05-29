@@ -42,9 +42,8 @@ def organizza_file(cartella_target: Path):
     """
     Scansiona la cartella target e sposta i file in base alla loro estensione.
     """
-    # BUG 1: C'è un problema nel modo in cui iteriamo sui file. 
-    # Così come è scritto, rischiamo di scansionare ricorsivamente anche le cartelle appena create!
-    for elemento in cartella_target.rglob('*'):
+    # BUG 1 RISOLTO: Cambiato rglob a glob per non cercare ricorsivamente
+    for elemento in cartella_target.glob('*'):
         
         # Saltiamo le directory, vogliamo solo i file
         if elemento.is_dir():
@@ -74,10 +73,10 @@ def main():
     """
     
     # Controllo degli argomenti passati da linea di comando
-    # BUG 2: Il controllo sulla lunghezza di sys.argv è errato per verificare la presenza di un argomento.
-    if len(sys.argv) < 1:
+    # BUG 2: RISOLTO - aggiornato per usare " < 2 " invece di 1, per includere l'argomento al secondo indice
+    if len(sys.argv) < 2:
         print("Errore: Devi specificare il percorso di una cartella!")
-        print("Uso: python organizer.py <percorso_cartella>")
+        print("Uso: <NOME FILE>.py <percorso_cartella>")
         sys.exit(1)
         
     # Prendiamo il percorso passato come argomento
