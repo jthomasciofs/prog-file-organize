@@ -36,7 +36,10 @@ def inizializza_cartelle(cartella_base: Path):
     for nome_cartella in cartelle_da_creare:
         percorso_cartella = cartella_base / nome_cartella
         # TO-DO: Usa pathlib per creare la cartella se non esiste (suggerimento: .mkdir())
-        pass
+        if percorso_cartella.exists():
+            continue
+        percorso_cartella.mkdir()
+
 
 def organizza_file(cartella_target: Path):
     """
@@ -60,7 +63,7 @@ def organizza_file(cartella_target: Path):
             
             # TO-DO: Spostare fisicamente il file nel 'nuovo_percorso'
             # Suggerimento: si può usare os.rename() oppure il metodo di pathlib elemento.rename()
-            pass
+            elemento.rename(nuovo_percorso)
         else:
             # TO-DO (Opzionale): Gestire i file con estensioni sconosciute 
             # (es. metterli in una cartella 'Altro')
