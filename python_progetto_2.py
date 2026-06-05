@@ -67,7 +67,15 @@ def organizza_file(cartella_target: Path):
         else:
             # TO-DO (Opzionale): Gestire i file con estensioni sconosciute 
             # (es. metterli in una cartella 'Altro')
-            pass
+            sconosciuto_percorso = cartella_target / "Altro"
+            if not sconosciuto_percorso.exists():
+                sconosciuto_percorso.mkdir()
+
+            nuovo_percorso = sconosciuto_percorso / elemento.name
+            elemento.rename(nuovo_percorso)
+    
+    #DRY Don't Repeat Yourself
+
 
 def main():
     """
@@ -88,7 +96,12 @@ def main():
     
     # TO-DO: Verificare se la cartella esiste veramente ed è una directory valida.
     # Se non esiste, stampare un errore e uscire con sys.exit(1).
-    
+    if cartella_da_organizzare.exists():
+        print("Cartella esiste, procedendo con l'organizzazione")
+    else:
+        print("Cartella non esiste, terminando programma....")
+        sys.exit(1)
+
     print(f"Avvio organizzazione nella cartella: {cartella_da_organizzare.absolute()}")
     
     # Esecuzione delle funzioni
